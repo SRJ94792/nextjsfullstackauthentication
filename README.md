@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AuthNext
+
+Authentication-ready Next.js app (App Router) using TypeScript, MongoDB (Mongoose), JWT (httpOnly cookies), and email verification via Nodemailer + Mailtrap. Styled with Tailwind CSS.
+
+## Tech
+- Next.js 15 (Turbopack), React 19, TypeScript
+- MongoDB + Mongoose
+- JWT auth (access + refresh tokens)
+- Nodemailer + Mailtrap for email verification
+- Tailwind CSS 4
 
 ## Getting Started
-
-First, run the development server:
-
+1) Install deps:
+```bash
+npm install
+```
+2) Configure environment:
+```bash
+# copy the example and fill in real values
+cp .env-demo .env
+```
+3) Run dev server:
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
+App runs on http://localhost:3000 by default.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Scripts
+- dev: next dev --turbopack
+- build: next build --turbopack
+- start: next start
+- lint: eslint
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## API Routes
+- POST /api/users/signup → { username, email, password }
+- POST /api/users/login → { email, password } (sets accessToken, refreshToken cookies)
+- GET  /api/users/logout → clears auth cookies
+- GET  /api/users/me → returns current user
+- POST /api/users/verifyemail → { token }
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment Variables
+Create `.env` (see `.env-demo`):
+- MONGO_URI
+- DOMAIN (e.g. http://localhost:3000)
+- ACCESS_TOKEN_SECRET, ACCESS_TOKEN_EXPIRY (e.g. 1d)
+- REFRESH_TOKEN_SECRET, REFRESH_TOKEN_EXPIRY (e.g. 10d)
+- MAILTRAP_SMTP_HOST, MAILTRAP_SMTP_PORT, MAILTRAP_SMTP_USER, MAILTRAP_SMTP_PASS
+- FORGOT_PASSWORD_REDIRECT_URL (optional)
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Never commit real secrets. Commit only `.env-demo` with placeholders.
