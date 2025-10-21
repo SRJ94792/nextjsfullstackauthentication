@@ -9,22 +9,21 @@ export default function VerifyEmail() {
   const [verfied, setVerified] = useState(false);
   const [error, setError] = useState(false);
 
-  const verifyuser = async () => {
-    try {
-      await axios.post("/api/users/verifyemail", { token });
-      setVerified(true);
-    } catch (error: any) {
-      setError(error);
-      console.log(error.response.data);
-    }
-  };
   useEffect(() => {
     const urltoken = window.location.search.split("=")[1];
     setToken(urltoken || "");
   }, []);
   useEffect(() => {
     if (token.length > 0) {
-      verifyuser();
+      const verify = async () => {
+        try {
+          await axios.post("/api/users/verifyemail", { token });
+          setVerified(true);
+        } catch {
+          setError(true);
+        }
+      };
+      verify();
     }
   }, [token]);
   return (

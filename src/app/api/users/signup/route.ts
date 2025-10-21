@@ -1,11 +1,7 @@
 import connectDB from "@/app/dbconfig/dbconfig";
 import User from "@/models/usermodel.js";
 import { NextRequest, NextResponse } from "next/server";
-import {
-  emailVerificationMailgenContent,
-  forgotPasswordMailgenContent,
-  sendEmail,
-} from "@/helpers/mailer";
+import { sendEmail } from "@/helpers/mailer";
 export async function POST(request: NextRequest) {
   await connectDB();
   try {
@@ -62,9 +58,10 @@ export async function POST(request: NextRequest) {
       },
       { status: 201 }
     );
-  } catch (error: any) {
-    console.log(error.message);
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : "Internal Server Error";
+    console.log(message);
 
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

@@ -1,17 +1,20 @@
-import Mailgen from "mailgen";
-import User from "@/models/usermodel.js";
 import nodemailer from "nodemailer";
-import bcrypt from "bcryptjs";
 import { verificationEmail } from "@/helpers/mailgen";
 
-const sendEmail = async (options: any) => {
+interface SendEmailOptions {
+  email: string;
+  username: string;
+  url: string;
+  subject?: string;
+}
+
+const sendEmail = async (options: SendEmailOptions) => {
   try {
     const { html: emailHtml, text: emailTextual } = verificationEmail({
       username: options.username,
       verificationUrl: options.url,
     });
 
-    // const emailHtml = mailGenerator.generate(options.mailgenContent);
     const transporter = nodemailer.createTransport({
       host: process.env.MAILTRAP_SMTP_HOST,
       port: Number(process.env.MAILTRAP_SMTP_PORT),
@@ -39,8 +42,8 @@ const sendEmail = async (options: any) => {
 };
 
 const emailVerificationMailgenContent = (
-  username: any,
-  verificationUrl: any
+  username: string,
+  verificationUrl: string
 ) => {
   return {
     body: {
@@ -61,7 +64,10 @@ const emailVerificationMailgenContent = (
   };
 };
 
-const forgotPasswordMailgenContent = (username: any, passwordRestUrl: any) => {
+const forgotPasswordMailgenContent = (
+  username: string,
+  passwordRestUrl: string
+) => {
   return {
     body: {
       name: username,

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import axios from "axios";
 import toast from "react-hot-toast";
 
-function page() {
+function Page() {
   const router = useRouter();
 
   const [user, setUser] = React.useState({
@@ -17,10 +17,11 @@ function page() {
   const onLogin = async () => {
     try {
       setloading(true);
-      const response = await axios.post("api/users/login", user);
+      await axios.post("api/users/login", user);
       toast.success("Login success");
       router.push("/profile");
-    } catch (error: any) {
+    } catch {
+      // no-op
     } finally {
       setloading(false);
     }
@@ -65,10 +66,10 @@ function page() {
       </button>
       <br />
       <Link href="/signup" className="text-white underline">
-        Don't have an account? Signup
+        Don&apos;t have an account? Signup
       </Link>
     </div>
   );
 }
 
-export default page;
+export default Page;

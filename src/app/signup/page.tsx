@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import axios from "axios";
 import toast from "react-hot-toast";
 
-function page() {
+function Page() {
   const router = useRouter();
   const [user, setUser] = React.useState({
     username: "",
@@ -20,9 +20,10 @@ function page() {
       const res = await axios.post("/api/users/signup", user);
       console.log("Signup success", res.data);
       router.push("/login");
-    } catch (error: any) {
-      console.log("Signup failed", error.message);
-      toast.error(error.message);
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "Signup failed";
+      console.log("Signup failed", message);
+      toast.error(message);
     } finally {
       setloading(false);
     }
@@ -87,4 +88,4 @@ function page() {
   );
 }
 
-export default page;
+export default Page;

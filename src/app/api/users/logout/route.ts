@@ -1,10 +1,8 @@
-import connectDB from "@/app/dbconfig/dbconfig";
 import User from "@/models/usermodel.js";
 import { NextResponse, NextRequest } from "next/server";
 import { verifyJWT } from "@/helpers/jwtauth";
 
 export async function GET(request: NextRequest) {
-  //  await connectDB();
   try {
     // Verify JWT and get user
     const user = await verifyJWT(request);
@@ -27,9 +25,10 @@ export async function GET(request: NextRequest) {
       { new: true }
     );
     return response;
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : "Unauthorized";
     return NextResponse.json(
-      { success: false, message: error.message },
+      { success: false, message },
       { status: 401 }
     );
   }

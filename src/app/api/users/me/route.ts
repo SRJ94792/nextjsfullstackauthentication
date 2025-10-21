@@ -14,7 +14,8 @@ export async function GET(request: NextRequest) {
       throw new Error("Invalid access Token");
     }
     return NextResponse.json({ message: "User found", data: user });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 400 });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : "Bad Request";
+    return NextResponse.json({ error: message }, { status: 400 });
   }
 }

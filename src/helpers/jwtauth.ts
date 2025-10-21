@@ -4,7 +4,7 @@ import jwt from "jsonwebtoken";
 import connectDB from "@/app/dbconfig/dbconfig";
 import User from "@/models/usermodel.js";
 export interface AuthRequest extends NextRequest {
-  user?: any;
+  user?: unknown;
 }
 
 export async function verifyJWT(request: NextRequest) {
@@ -36,7 +36,7 @@ export async function verifyJWT(request: NextRequest) {
       throw new Error("Invalid access Token");
     }
     return user;
-  } catch (error) {
+  } catch {
     throw new Error("Invalid access Token");
   }
 }

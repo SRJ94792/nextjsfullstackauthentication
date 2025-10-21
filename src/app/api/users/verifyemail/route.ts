@@ -10,7 +10,7 @@ export async function POST(request: NextRequest) {
     if (!verificationToken) {
       throw new Error("Email verification is missing");
     }
-    let hashedToken = crypto
+    const hashedToken = crypto
       .createHash("sha256")
       .update(verificationToken)
       .digest("hex");
@@ -31,7 +31,8 @@ export async function POST(request: NextRequest) {
     //   return res
     //     .status(200)
     //     .json(new ApiResponse(200, { isEmailVerified: true }, "Email is verified"));
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : "Internal Server Error";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

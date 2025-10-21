@@ -13,9 +13,10 @@ export default function Page() {
       const res = await axios.get("/api/users/me");
       console.log(res.data);
       setData(res.data.data._id);
-    } catch (error: any) {
-      console.log(error.message);
-      toast.error(error.message);
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "Something went wrong";
+      console.log(message);
+      toast.error(message);
     }
   };
   const logout = async () => {
@@ -23,9 +24,10 @@ export default function Page() {
       await axios.get("/api/users/logout");
       toast.success("Successfully Logout");
       router.push("/login");
-    } catch (error: any) {
-      console.log(error.message);
-      toast.error(error.message);
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "Something went wrong";
+      console.log(message);
+      toast.error(message);
     }
   };
   return (

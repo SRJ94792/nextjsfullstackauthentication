@@ -2,19 +2,16 @@ import connectDB from "@/app/dbconfig/dbconfig";
 import User from "@/models/usermodel.js";
 import { NextRequest, NextResponse } from "next/server";
 
-const generateAccessAndRefreshTokens = async (userID) => {
+const generateAccessAndRefreshTokens = async (userID: string) => {
   try {
     const user = await User.findById(userID);
-    const accessToken = user.generateAccessToken();
-    const refreshToken = user.generateRefreshToken();
+    const accessToken: string = user.generateAccessToken();
+    const refreshToken: string = user.generateRefreshToken();
     user.refreshToken = refreshToken;
     await user.save({ validateBeforeSave: false });
     return { accessToken, refreshToken };
-  } catch (error) {
-    return NextResponse.json(
-      { error: "Something went wrong will generating AccessToken" },
-      { status: 500 }
-    );
+  } catch {
+    throw new Error("Something went wrong while generating AccessToken");
   }
 };
 
@@ -48,15 +45,11 @@ export async function POST(request: NextRequest) {
     }
 
     const { accessToken, refreshToken } = await generateAccessAndRefreshTokens(
-      user._id
+      user._id as string
     );
 
     user.refreshToken = refreshToken;
     await user.save();
-
-    const loggedinUser = await User.findById(user._id).select(
-      "-password -refreshToken -emailVerificationToken -emailVerificationExpiry"
-    );
 
     const response = NextResponse.json({
       message: "Login successfully",
@@ -71,7 +64,8 @@ export async function POST(request: NextRequest) {
       secure: true,
     });
     return response;
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : "Internal Server Error";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }
